@@ -5,3 +5,4 @@ __pycache__/
 .local/
 node_modules/
 *.log
+*.[pP][dD][fF]

@@ -50,7 +50,6 @@ python app.py
 
 - Inicio: http://127.0.0.1:5000
 - Presentación: http://127.0.0.1:5000/presentacion
-- PDF listo para entregar: `FERRO-presentacion.pdf`.
 - Captura de la interfaz: `maqueta-inicio.png`.
 
 La presentación incluye propósito, actores, requisitos funcionales, dirección visual, arquitectura propuesta, ocho colecciones, diagrama, ejemplos JSON para cada colección, índices y reglas de integridad. Tiene 19 diapositivas y cierra con el nombre definitivo y una hoja de ruta resumida: usa las flechas izquierda/derecha para recorrerlas. Para obtener un PDF usa el botón **Imprimir / Guardar PDF**, papel A4 horizontal y gráficos de fondo activados.
@@ -137,7 +136,6 @@ ferro/
   .env.example            Configuración de ejemplo
   README.md               Descripción, ejecución y estado del proyecto
   ROADMAP.md              Fases, criterios de aceptación y rutas propuestas
-  FERRO-presentacion.pdf  Presentación con el nombre definitivo
   app.py                  Servidor Flask: inicio y presentación
   demo_data.py            Datos exclusivamente visuales
   requirements.txt
