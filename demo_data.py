@@ -1,0 +1,37 @@
+POSTS = [
+    {
+        "id": "p1", "category": "pc", "type": "setup", "categoryLabel": "PC / SETUPS",
+        "title": "Menos RGB. Más carácter.",
+        "body": "Mi estación de trabajo, después de meses buscando el equilibrio entre rendimiento y un escritorio limpio. Ryzen 9 · RTX 4080 · 64 GB DDR5. ¿Qué cambiarían?",
+        "image": "setup.jpg", "imageAlt": "Interior de una PC con componentes y ventiladores iluminados",
+        "tags": ["battlestation", "minimal", "amd"], "author": "alex.exe", "initials": "AX",
+        "time": "Hace 2 h", "likes": 248, "created": 4,
+        "comments": [{"author": "pixel.punk", "text": "El cable management está impecable. ¿Qué gabinete usaste?"}, {"author": "alex.exe", "text": "Un Fractal North. La madera le da otro toque."}],
+    },
+    {
+        "id": "p2", "category": "mineria", "type": "setup", "categoryLabel": "RIGS / MINERÍA",
+        "title": "Seis GPUs. Un proyecto de otro nivel.",
+        "body": "Un rig experimental para aprender sobre refrigeración, consumo y cómputo distribuido. Comparto el montaje y las temperaturas; no es una recomendación de inversión.",
+        "image": "rig.jpg", "imageAlt": "Detalle de una tarjeta gráfica y componentes de computadora",
+        "tags": ["miningrig", "nvidia", "hardware"], "author": "volt.ctrl", "initials": "VC",
+        "time": "Hace 4 h", "likes": 186, "created": 3,
+        "comments": [{"author": "ohm", "text": "¿Mediste el consumo total directamente en la pared?"}],
+    },
+    {
+        "id": "p3", "category": "laptops", "type": "pregunta", "categoryLabel": "LAPTOPS / PREGUNTAS",
+        "title": "¿Una laptop puede ser tu única estación?",
+        "body": "Busco una laptop para programar, editar fotos y usar dos monitores. ¿Priorizarían RAM, CPU o una GPU dedicada? Presupuesto: 1.200 USD.",
+        "image": "laptop.jpg", "imageAlt": "Laptop de aluminio abierta sobre un escritorio",
+        "tags": ["workstation", "ayuda", "laptops"], "author": "byte.blanca", "initials": "BB",
+        "time": "Hace 35 min", "likes": 94, "created": 6, "comments": [],
+    },
+    {
+        "id": "p4", "category": "moviles", "type": "setup", "categoryLabel": "MÓVILES / SHOWCASE",
+        "title": "Todo lo que necesitas. En tu bolsillo.",
+        "body": "Mi configuración móvil: pantalla limpia, herramientas útiles y cero distracciones. ¿Team Android o iOS? Muéstrame tu pantalla de inicio.",
+        "image": "mobile.jpg", "imageAlt": "Teléfono móvil con acabado metálico",
+        "tags": ["android", "homescreen", "minimal"], "author": "nano.sys", "initials": "NS",
+        "time": "Hace 1 h", "likes": 72, "created": 5,
+        "comments": [{"author": "runa", "text": "Me gusta ese enfoque. Menos notificaciones, mejor."}],
+    },
+]

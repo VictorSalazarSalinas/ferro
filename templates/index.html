@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111113">
+  <meta name="description" content="FERRO: una comunidad para compartir setups, hablar de hardware y construir ideas. Maqueta interactiva.">
+  <title>FERRO — El hardware tiene su lugar.</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+<svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-fire" viewBox="0 0 24 24"><path d="M13 3c1 5-5 5-3 10-3 0-4-2-4-3-5 8 0 12 6 12s11-7 5-13c0 3-2 4-2 4 2-6-2-10-2-10Z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 5a3 3 0 0 1 0 6m2 4a5 5 0 0 1 3 6"/></symbol>
+  <symbol id="i-pc" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="1"/><path d="M8 21h8m-4-4v4M5 13h14"/></symbol>
+  <symbol id="i-laptop" viewBox="0 0 24 24"><path d="M5 16V4h14v12M2 17h20l-2 3H4z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 5h4m-3 14h2"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 4H3v14h4v4l5-4h9zM7 9h10M7 13h6"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v19l-6-4-6 4z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20 5c-3-3-6-1-8 1-2-2-5-4-8-1-5 5 3 11 8 15 5-4 13-10 8-15Z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 22v-3a8 8 0 0 1 16 0v3"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8" cy="8" r="2"/><path d="m3 18 6-6 4 4 3-4 5 6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+</defs></svg>
+<a class="skip-link" href="#feed">Ir al contenido</a>
+<header class="topbar">
+  <button class="icon-button mobile-menu" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="sidebar"><svg><use href="#i-menu"/></svg></button>
+  <a class="brand" href="/" aria-label="FERRO, inicio"><span class="brand-symbol">F<span>↗</span></span><span>FERRO<span class="brand-dot">®</span></span></a>
+  <span class="brand-caption">HARDWARE.<br>HUMAN CONNECTION.</span>
+  <label class="search-box"><svg><use href="#i-search"/></svg><input id="search" type="search" placeholder="Buscar setups, preguntas, etiquetas…" aria-label="Buscar publicaciones"><kbd>/</kbd></label>
+  <div class="header-actions"><span class="demo-status"><i></i> DEMO LOCAL</span><button class="button button-red publish-button"><svg><use href="#i-plus"/></svg><span>Crear post</span></button><button class="login-button" id="login-button"><svg><use href="#i-user"/></svg><span>Entrar</span></button></div>
+</header>
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-top"><span class="eyebrow">TU FRECUENCIA</span><span class="tiny-cross">+</span></div>
+    <nav aria-label="Navegación principal" class="main-nav">
+      <button class="nav-item active" data-view="all"><svg><use href="#i-grid"/></svg>Explorar<span class="nav-count">01</span></button>
+      <button class="nav-item" data-view="popular"><svg><use href="#i-fire"/></svg>Popular<span class="red-dot"></span></button>
+      <button class="nav-item" data-view="following"><svg><use href="#i-users"/></svg>Siguiendo</button>
+    </nav>
+    <div class="sidebar-section"><h2 class="eyebrow">CANALES <span>04</span></h2><nav aria-label="Canales de hardware" class="main-nav">
+      <button class="nav-item" data-view="pc"><svg><use href="#i-pc"/></svg>PC & setups<span class="channel-dot"></span></button>
+      <button class="nav-item" data-view="laptops"><svg><use href="#i-laptop"/></svg>Laptops<span class="channel-dot"></span></button>
+      <button class="nav-item" data-view="moviles"><svg><use href="#i-phone"/></svg>Móviles<span class="channel-dot"></span></button>
+      <button class="nav-item" data-view="mineria"><svg><use href="#i-chip"/></svg>Rigs de minería<span class="channel-dot"></span></button>
+    </nav></div>
+    <div class="sidebar-section"><h2 class="eyebrow">EL PUNTO DE ENCUENTRO</h2><nav aria-label="Foro y guardados" class="main-nav"><button class="nav-item" data-view="questions"><svg><use href="#i-chat"/></svg>Preguntas & ayuda</button><button class="nav-item" data-view="saved"><svg><use href="#i-bookmark"/></svg>Guardados</button></nav></div>
+    <div class="sidebar-poster"><span class="poster-index">MANIFIESTO — 001</span><div class="orbital" aria-hidden="true"><span></span><span></span><span></span><b>✦</b></div><h3>BUILT BY YOU.<br>SHARED WITH ALL.</h3><p>Tu próximo proyecto empieza<br>con una buena conversación.</p><a href="/presentacion">Conoce el proyecto <span>↗</span></a></div>
+    <div class="sidebar-footer"><div><i></i> SISTEMA EN LÍNEA</div><span>FLASK × MONGODB / CONCEPTO V.01</span><a href="/presentacion">Acerca de FERRO ↗</a></div>
+  </aside>
+  <main class="main-content">
+    <div class="page-kicker"><span><span class="red-text">COMUNIDAD INDEPENDIENTE</span> / PARA LOS QUE CONSTRUYEN</span><span class="edition">VOL. 001 — EST. 2026</span></div>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-content"><div class="hero-eyebrow"><span></span> NO ES SOLO HARDWARE. ES CULTURA.</div><h1 id="hero-title">EL HARDWARE<br>TIENE SU <span>LUGAR.</span></h1><p>Comparte tu setup. Resuelve esa duda.<br>Conecta con quienes hablan tu mismo lenguaje.</p><div class="hero-actions"><a class="button button-red" href="#feed">Encuentra tu comunidad <svg><use href="#i-arrow"/></svg></a><span class="hero-side-note">MENOS SCROLL.<br>MÁS CONEXIÓN.</span></div></div>
+      <div class="hero-art" aria-hidden="true"><img src="{{ url_for('static', filename='images/hero.jpg') }}" alt="" fetchpriority="high"><div class="art-overlay"></div><span class="art-coordinates">F / 026<br>40° 43′ N</span><div class="hero-chrome">F<span>↗</span></div><span class="art-caption">DESIGNED TO CONNECT.<br>ENGINEERED TO BELONG.</span><span class="art-plus">+</span></div>
+      <div class="hero-bottom"><span><i></i> TODOS LOS SISTEMAS, UNA COMUNIDAD.</span><span>PC <b>✦</b> LAPTOPS <b>✦</b> MÓVILES <b>✦</b> MINERÍA</span></div>
+    </section>
+    <div class="content-columns">
+      <section class="feed-section" id="feed" aria-labelledby="feed-title">
+        <div class="feed-heading"><div><span class="eyebrow">LO QUE SE ESTÁ MOVIENDO</span><h2 id="feed-title">En el radar<span>↙</span></h2></div><span id="post-count" class="post-count">04 PUBLICACIONES</span></div>
+        <div class="feed-toolbar"><div class="feed-tabs" role="group" aria-label="Ordenar publicaciones"><button class="active" data-sort="popular"><svg><use href="#i-fire"/></svg>Popular</button><button data-sort="recent">Reciente</button><button data-sort="unanswered">Sin respuesta</button></div><button class="view-toggle" id="clear-filters" title="Restablecer filtros" aria-label="Restablecer filtros"><svg><use href="#i-grid"/></svg></button></div>
+        <div id="active-filter" class="active-filter" hidden></div>
+        <div id="posts" class="post-grid" aria-live="polite"></div>
+        <div id="empty-state" class="empty-state" hidden><svg><use href="#i-search"/></svg><h3>Nada en esta frecuencia. Todavía.</h3><p id="empty-message">Prueba otro canal o una búsqueda diferente.</p><button class="button button-outline" id="empty-reset">Volver a explorar</button></div>
+        <div class="feed-end"><span></span> ESTÁS AL DÍA. AHORA, CREA ALGO. <span></span></div>
+      </section>
+      <aside class="right-rail" aria-label="Descubre la comunidad">
+        <section class="rail-section trend-section"><div class="rail-heading"><h2>En tendencia</h2><svg><use href="#i-arrow"/></svg></div><p class="rail-subtitle">Las etiquetas en nuestra frecuencia.</p><div class="trend-list"><button data-tag="battlestation"><span class="trend-rank">01</span><span><strong>#battlestation</strong><small>Tu espacio, tus reglas</small></span><svg><use href="#i-arrow"/></svg></button><button data-tag="minimal"><span class="trend-rank">02</span><span><strong>#minimal</strong><small>Menos, pero mejor</small></span><svg><use href="#i-arrow"/></svg></button><button data-tag="miningrig"><span class="trend-rank">03</span><span><strong>#miningrig</strong><small>Construir. Medir. Aprender.</small></span><svg><use href="#i-arrow"/></svg></button><button data-tag="ayuda"><span class="trend-rank">04</span><span><strong>#ayuda</strong><small>Pregunta sin miedo</small></span><svg><use href="#i-arrow"/></svg></button></div></section>
+        <section class="question-callout"><div class="question-top"><svg><use href="#i-chat"/></svg><span>EL FORO ESTÁ ABIERTO</span><span>↗</span></div><h3>Nadie nació<br>sabiendo de<br><em>hardware.</em></h3><p>Esa duda que tienes también<br>la tuvo alguien más.</p><button class="button button-light" id="ask-button">Haz una pregunta <svg><use href="#i-arrow"/></svg></button><div class="callout-bottom">SIN EGOS. SOLO RESPUESTAS. <span>+</span></div></section>
+        <section class="community-note"><span class="eyebrow">PROTOCOLO DE LA CASA</span><p>Respeta. Comparte. Aporta.<br>El buen hardware conecta.<br>La buena gente, también.</p><span class="note-mark">F↗</span></section>
+        <footer class="rail-footer"><a href="/presentacion">El proyecto</a><button id="rules-button">Reglas de la comunidad</button><span>© 2026 FERRO. HECHO PARA COMPARTIR.</span><span>MAQUETA INTERACTIVA · DATOS DE EJEMPLO</span></footer>
+      </aside>
+    </div>
+    <footer class="page-footer"><span>FERRO®</span><span>HUMAN CONNECTION. HARDWARE OBSESSION.</span><a href="#">VOLVER ARRIBA ↑</a></footer>
+  </main>
+</div>
+<dialog id="login-dialog" class="modal"><button class="modal-close icon-button" data-close aria-label="Cerrar"><svg><use href="#i-close"/></svg></button><span class="eyebrow red-text">CONECTA A LA FRECUENCIA</span><h2>Un alias.<br>Muchas conexiones.</h2><p>Esta es una maqueta: entra con un alias para probarla. No se crea una cuenta ni se solicitan contraseñas.</p><form id="login-form"><label>Tu alias<input name="alias" required minlength="2" maxlength="24" pattern="[A-Za-z0-9_.-]+" placeholder="ej. pixel.punk" autocomplete="off"><small>De 2 a 24 letras, números, puntos, guiones o guiones bajos.</small></label><button class="button button-red" type="submit">Entrar a la demo <svg><use href="#i-arrow"/></svg></button></form><span class="modal-footnote">DEMO LOCAL / SIN AUTENTICACIÓN REAL</span></dialog>
+<dialog id="post-dialog" class="modal post-modal"><button class="modal-close icon-button" data-close aria-label="Cerrar"><svg><use href="#i-close"/></svg></button><span class="eyebrow red-text">TU HARDWARE TIENE HISTORIA</span><h2>Compártela.</h2><form id="post-form"><label>Título<input name="title" required maxlength="100" placeholder="Dale un nombre a tu proyecto o pregunta"></label><div class="form-row"><label>Canal<select name="category"><option value="pc">PC & setups</option><option value="laptops">Laptops</option><option value="moviles">Móviles</option><option value="mineria">Rigs de minería</option></select></label><label>Tipo<select name="type"><option value="setup">Mostrar mi hardware</option><option value="pregunta">Hacer una pregunta</option></select></label></div><label>Cuéntanos más<textarea name="body" required rows="3" maxlength="2000" placeholder="Los detalles, las specs o esa duda que no te deja dormir…"></textarea></label><label>Etiquetas<input name="tags" maxlength="100" placeholder="setup, amd, ayuda (máximo 5)"></label><label class="upload-zone"><svg><use href="#i-image"/></svg><span>Adjunta una imagen <small>JPG, PNG o WebP · hasta 3 MB</small></span><input name="image" type="file" accept="image/jpeg,image/png,image/webp"></label><img id="upload-preview" class="upload-preview" alt="Vista previa de la imagen seleccionada" hidden><p id="upload-error" class="form-error" role="alert" hidden></p><button class="button button-red" type="submit">Publicar en la demo <svg><use href="#i-arrow"/></svg></button><span class="modal-footnote">SOLO VISIBLE EN ESTA PESTAÑA. SE BORRA AL RECARGAR.</span></form></dialog>
+<dialog id="comments-dialog" class="modal comments-modal"><button class="modal-close icon-button" data-close aria-label="Cerrar"><svg><use href="#i-close"/></svg></button><span class="eyebrow red-text">LA CONVERSACIÓN</span><h2 id="comments-title"></h2><p id="comments-body"></p><div id="comments-list"></div><form id="comment-form"><label>Tu comentario<textarea name="comment" required maxlength="1000" rows="3" placeholder="Suma a la conversación…"></textarea></label><button class="button button-red" type="submit">Enviar comentario <svg><use href="#i-arrow"/></svg></button></form></dialog>
+<dialog id="rules-dialog" class="modal"><button class="modal-close icon-button" data-close aria-label="Cerrar"><svg><use href="#i-close"/></svg></button><span class="eyebrow red-text">PROTOCOLO DE LA CASA</span><h2>Buena gente.<br>Buen hardware.</h2><ol class="rules-list"><li>Respeta a todas las personas, sin importar su nivel de experiencia.</li><li>Comparte contenido propio o cita a su autor.</li><li>No publiques datos privados, spam, estafas ni contenido ilegal.</li><li>Elige el canal correcto y usa etiquetas relevantes.</li><li>Al hablar de minería, explica consumos y riesgos: no prometas ganancias.</li></ol></dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+<script id="initial-posts" type="application/json">{{ posts | tojson }}</script>
+</body>
+</html>

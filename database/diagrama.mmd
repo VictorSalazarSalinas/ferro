@@ -1,0 +1,74 @@
+erDiagram
+    USUARIOS ||--o{ PUBLICACIONES : publica
+    SECCIONES ||--o{ PUBLICACIONES : clasifica
+    ETIQUETAS }o--o{ PUBLICACIONES : etiqueta_ids
+    USUARIOS ||--o{ COMENTARIOS : escribe
+    PUBLICACIONES ||--o{ COMENTARIOS : recibe
+    USUARIOS ||--o{ LIKES : da
+    PUBLICACIONES ||--o{ LIKES : recibe
+    USUARIOS ||--o{ GUARDADOS : guarda
+    PUBLICACIONES ||--o{ GUARDADOS : aparece_en
+    USUARIOS ||--o{ SEGUIMIENTOS : seguidor_id
+    USUARIOS ||--o{ SEGUIMIENTOS : seguido_id
+    USUARIOS {
+        ObjectId _id PK
+        string alias UK
+        string email UK
+        string password_hash
+        string rol
+        string bio
+        string avatar_url
+        date creado_en
+    }
+    SECCIONES {
+        ObjectId _id PK
+        string nombre
+        string slug UK
+        string descripcion
+    }
+    ETIQUETAS {
+        ObjectId _id PK
+        string nombre
+        string slug UK
+    }
+    PUBLICACIONES {
+        ObjectId _id PK
+        ObjectId autor_id FK
+        ObjectId seccion_id FK
+        ObjectIdArray etiqueta_ids FK
+        string tipo
+        string titulo
+        string contenido
+        objectArray imagenes
+        int likes_count
+        int comentarios_count
+        string estado
+        date creado_en
+        date actualizado_en
+    }
+    COMENTARIOS {
+        ObjectId _id PK
+        ObjectId publicacion_id FK
+        ObjectId autor_id FK
+        string contenido
+        string estado
+        date creado_en
+    }
+    LIKES {
+        ObjectId _id PK
+        ObjectId usuario_id FK
+        ObjectId publicacion_id FK
+        date creado_en
+    }
+    GUARDADOS {
+        ObjectId _id PK
+        ObjectId usuario_id FK
+        ObjectId publicacion_id FK
+        date creado_en
+    }
+    SEGUIMIENTOS {
+        ObjectId _id PK
+        ObjectId seguidor_id FK
+        ObjectId seguido_id FK
+        date creado_en
+    }

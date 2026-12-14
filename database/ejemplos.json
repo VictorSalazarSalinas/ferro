@@ -1,0 +1,138 @@
+{
+  "usuarios": [
+    {
+      "_id": {"$oid": "675000000000000000000001"},
+      "alias": "alex.exe",
+      "email": "alex@example.test",
+      "password_hash": "HASH_DE_EJEMPLO_NO_VALIDO_REEMPLAZAR_POR_SCRYPT",
+      "rol": "miembro",
+      "bio": "Menos RGB. Más carácter.",
+      "avatar_url": "/uploads/avatars/alex.webp",
+      "creado_en": {"$date": "2026-12-01T10:00:00Z"}
+    },
+    {
+      "_id": {"$oid": "675000000000000000000002"},
+      "alias": "volt.ctrl",
+      "email": "volt@example.test",
+      "password_hash": "HASH_DE_EJEMPLO_NO_VALIDO_REEMPLAZAR_POR_SCRYPT",
+      "rol": "moderador",
+      "bio": "Construir. Medir. Aprender.",
+      "avatar_url": null,
+      "creado_en": {"$date": "2026-12-02T10:00:00Z"}
+    },
+    {
+      "_id": {"$oid": "675000000000000000000003"},
+      "alias": "byte.blanca", "email": "blanca@example.test", "rol": "miembro",
+      "password_hash": "HASH_DE_EJEMPLO_NO_VALIDO_REEMPLAZAR_POR_SCRYPT",
+      "bio": "Programación y portátiles.", "avatar_url": null,
+      "creado_en": {"$date": "2026-12-03T10:00:00Z"}
+    },
+    {
+      "_id": {"$oid": "675000000000000000000004"},
+      "alias": "nano.sys", "email": "nano@example.test", "rol": "miembro",
+      "password_hash": "HASH_DE_EJEMPLO_NO_VALIDO_REEMPLAZAR_POR_SCRYPT",
+      "bio": "Personalización móvil.", "avatar_url": null,
+      "creado_en": {"$date": "2026-12-04T10:00:00Z"}
+    },
+    {
+      "_id": {"$oid": "675000000000000000000005"},
+      "alias": "pixel.punk", "email": "pixel@example.test", "rol": "miembro",
+      "password_hash": "HASH_DE_EJEMPLO_NO_VALIDO_REEMPLAZAR_POR_SCRYPT",
+      "bio": "Equipos compactos.", "avatar_url": null,
+      "creado_en": {"$date": "2026-12-05T10:00:00Z"}
+    }
+  ],
+  "secciones": [
+    {"_id": {"$oid": "675100000000000000000001"}, "nombre": "PC & setups", "slug": "pc", "descripcion": "Computadoras de escritorio y estaciones de trabajo."},
+    {"_id": {"$oid": "675100000000000000000002"}, "nombre": "Laptops", "slug": "laptops", "descripcion": "Portátiles, movilidad y productividad."},
+    {"_id": {"$oid": "675100000000000000000003"}, "nombre": "Móviles", "slug": "moviles", "descripcion": "Teléfonos, personalización y accesorios."},
+    {"_id": {"$oid": "675100000000000000000004"}, "nombre": "Rigs de minería", "slug": "mineria", "descripcion": "Montajes, consumo, refrigeración y cómputo."}
+  ],
+  "etiquetas": [
+    {"_id": {"$oid": "675200000000000000000001"}, "nombre": "battlestation", "slug": "battlestation"},
+    {"_id": {"$oid": "675200000000000000000002"}, "nombre": "minimal", "slug": "minimal"}
+  ],
+  "publicaciones": [
+    {
+      "_id": {"$oid": "675300000000000000000001"},
+      "autor_id": {"$oid": "675000000000000000000001"},
+      "seccion_id": {"$oid": "675100000000000000000001"},
+      "etiqueta_ids": [{"$oid": "675200000000000000000001"}, {"$oid": "675200000000000000000002"}],
+      "tipo": "setup",
+      "titulo": "Menos RGB. Más carácter.",
+      "contenido": "Mi estación de trabajo: Ryzen 9, RTX 4080 y 64 GB DDR5. ¿Qué cambiarían?",
+      "imagenes": [{"url": "/uploads/posts/setup-alex.webp", "alt": "PC de escritorio con iluminación interior", "ancho": 1600, "alto": 1000}],
+      "likes_count": 1,
+      "comentarios_count": 1,
+      "estado": "visible",
+      "creado_en": {"$date": "2026-12-09T10:00:00Z"},
+      "actualizado_en": {"$date": "2026-12-09T10:30:00Z"}
+    },
+    {
+      "_id": {"$oid": "675300000000000000000002"},
+      "autor_id": {"$oid": "675000000000000000000002"},
+      "seccion_id": {"$oid": "675100000000000000000004"},
+      "tipo": "setup", "titulo": "Rig de seis GPU", "contenido": "Medición del consumo y ventilación del rig.",
+      "imagenes": [], "etiqueta_ids": [], "estado": "visible", "likes_count": 0, "comentarios_count": 0,
+      "creado_en": {"$date": "2026-12-10T10:00:00Z"}, "actualizado_en": {"$date": "2026-12-10T10:00:00Z"}
+    },
+    {
+      "_id": {"$oid": "675300000000000000000003"},
+      "autor_id": {"$oid": "675000000000000000000003"},
+      "seccion_id": {"$oid": "675100000000000000000002"},
+      "tipo": "pregunta", "titulo": "¿Qué laptop elegir?", "contenido": "Busco un portátil para edición y programación.",
+      "imagenes": [], "etiqueta_ids": [], "estado": "visible", "likes_count": 0, "comentarios_count": 0,
+      "creado_en": {"$date": "2026-12-11T10:00:00Z"}, "actualizado_en": {"$date": "2026-12-11T10:00:00Z"}
+    },
+    {
+      "_id": {"$oid": "675300000000000000000004"},
+      "autor_id": {"$oid": "675000000000000000000004"},
+      "seccion_id": {"$oid": "675100000000000000000003"},
+      "tipo": "setup", "titulo": "Android minimalista", "contenido": "Pantalla principal sin distracciones.",
+      "imagenes": [], "etiqueta_ids": [{"$oid": "675200000000000000000002"}], "estado": "visible", "likes_count": 0, "comentarios_count": 0,
+      "creado_en": {"$date": "2026-12-12T10:00:00Z"}, "actualizado_en": {"$date": "2026-12-12T10:00:00Z"}
+    },
+    {
+      "_id": {"$oid": "675300000000000000000005"},
+      "autor_id": {"$oid": "675000000000000000000005"},
+      "seccion_id": {"$oid": "675100000000000000000001"},
+      "tipo": "pregunta", "titulo": "¿Cabe una GPU en mini ITX?", "contenido": "¿Cómo verifico el espacio para la tarjeta?",
+      "imagenes": [], "etiqueta_ids": [], "estado": "visible", "likes_count": 0, "comentarios_count": 0,
+      "creado_en": {"$date": "2026-12-13T10:00:00Z"}, "actualizado_en": {"$date": "2026-12-13T10:00:00Z"}
+    }
+  ],
+  "comentarios": [
+    {
+      "_id": {"$oid": "675400000000000000000001"},
+      "publicacion_id": {"$oid": "675300000000000000000001"},
+      "autor_id": {"$oid": "675000000000000000000002"},
+      "contenido": "El cable management está impecable. ¿Qué gabinete usaste?",
+      "estado": "visible",
+      "creado_en": {"$date": "2026-12-09T10:20:00Z"}
+    }
+  ],
+  "likes": [
+    {
+      "_id": {"$oid": "675500000000000000000001"},
+      "usuario_id": {"$oid": "675000000000000000000002"},
+      "publicacion_id": {"$oid": "675300000000000000000001"},
+      "creado_en": {"$date": "2026-12-09T10:30:00Z"}
+    }
+  ],
+  "seguimientos": [
+    {
+      "_id": {"$oid": "675600000000000000000001"},
+      "seguidor_id": {"$oid": "675000000000000000000002"},
+      "seguido_id": {"$oid": "675000000000000000000001"},
+      "creado_en": {"$date": "2026-12-09T09:00:00Z"}
+    }
+  ],
+  "guardados": [
+    {
+      "_id": {"$oid": "675700000000000000000001"},
+      "usuario_id": {"$oid": "675000000000000000000002"},
+      "publicacion_id": {"$oid": "675300000000000000000001"},
+      "creado_en": {"$date": "2026-12-09T10:40:00Z"}
+    }
+  ]
+}
